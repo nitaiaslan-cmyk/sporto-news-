@@ -1,1 +1,104 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPORTO | דיווחים חיים</title><link rel="stylesheet" href="./styles.css"></head><body><header class="site-head"><div class="container site-head-inner"><a class="brand" href="./index.html">SPORT<span>O</span></a><a class="btn" href="./login.html">כניסת כתבים</a></div></header><nav class="site-nav"><div class="container site-nav-inner"><a href="./index.html">ראשי</a><a href="./index.html#football">ליגת העל</a><a href="./index.html#world">כדורגל עולמי</a><a href="./index.html#basketball">כדורסל</a><a class="active" href="./live.html">דיווחים חיים</a></div></nav><section class="live-top"><div class="container"><div class="live-label"><i class="pulse"></i> SPORTO LIVE</div><h1>הדיווחים החיים של SPORTO</h1><p class="muted">עדכונים מהשטח, חדשות מתפרצות ודיווחי כתבים — בזמן אמת.</p></div></section><main class="container" style="padding-top:24px;padding-bottom:60px"><div class="live-layout"><section><div class="timeline" id="timeline"><div class="empty">טוען דיווחים...</div></div></section><aside><div class="sidebox"><h3>בשידור חי</h3><p class="live-label"><i class="pulse"></i> העדכונים מתרעננים אוטומטית</p><p class="muted">הדיווחים מתפרסמים על ידי כתבי ועורכי SPORTO.</p></div><div class="sidebox"><h3>רוצה לדווח?</h3><p class="muted">כתבי המערכת יכולים להיכנס למערכת ולהעביר דיווח חדש לעמוד הזה.</p><a class="btn" href="./login.html">כניסת כתבים</a></div></aside></div></main><script type="module">import{supabase}from'./supabase.js';const root=document.getElementById('timeline');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function render(rows){if(!rows.length){root.innerHTML='<div class="empty">אין כרגע דיווחים חיים. כשכתבי SPORTO יפרסמו עדכונים, הם יופיעו כאן.</div>';return}root.innerHTML=rows.map(r=>{const date=new Date(r.created_at);const time=date.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});const day=date.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'});return '<article class="report"><div class="report-time"><strong>'+time+'</strong>'+day+'</div><div class="report-main"><div class="byline"><span class="avatar">'+esc((r.author_name||'כ').trim().charAt(0))+'</span><b>'+esc(r.author_name||'כתב SPORTO')+'</b>'+(r.is_live?'<span class="live-chip">LIVE</span>':'')+'</div>'+(r.headline?'<h2>'+esc(r.headline)+'</h2>':'')+'<p>'+esc(r.message)+'</p>'+(r.image_url?'<img loading="lazy" src="'+esc(r.image_url)+'" alt="תמונה מצורפת לדיווח">':'')+'</div></article>'}).join('')}async function load(){const{data,error}=await supabase.from('reporter_chat').select('id,author_name,message,created_at,headline,image_url,is_live').order('created_at',{ascending:false}).limit(100);if(error){root.innerHTML='<div class="empty">לא ניתן לטעון דיווחים. יש לבדוק את הרשאות הקריאה ב-Supabase.</div>';return}render(data||[])}await load();supabase.channel('sporto-live-public').on('postgres_changes',{event:'*',schema:'public',table:'reporter_chat'},load).subscribe();</script></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SPORTO | דיווחים חיים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top-header">
+    <div class="container top-header-inner">
+      <a class="brand" href="./index.html">SPORT<span>O</span></a>
+      <div class="header-tagline">כל הספורט. כל הסיפורים. במקום אחד.</div>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="ניווט ראשי">
+    <div class="container nav-inner">
+      <a class="nav-link" href="./index.html">ראשי</a>
+      <a class="nav-link" href="./index.html#israel">כדורגל ישראלי</a>
+      <a class="nav-link" href="./index.html#world">כדורגל עולמי</a>
+      <a class="nav-link" href="./index.html#basketball">כדורסל</a>
+      <a class="nav-link active nav-live" href="./live.html"><span class="nav-live-dot"></span> דיווחים חיים</a>
+    </div>
+  </nav>
+
+  <section class="live-page-heading">
+    <div class="container">
+      <div class="live-heading-top"><span class="live-dot"></span> SPORTO LIVE DESK <span class="live-status">עדכונים שוטפים</span></div>
+      <h1>צ'אט הכתבים</h1>
+      <p>דיווחים, תמונות ועדכונים ישירות מכתבי SPORTO — במקום אחד ובזמן אמת.</p>
+    </div>
+  </section>
+
+  <main class="container live-page-content">
+    <div class="live-stream-header">
+      <div><h2>העדכונים האחרונים</h2><p>הדיווחים החדשים מופיעים בראש הרשימה</p></div>
+      <div class="live-auto"><span class="live-dot"></span> מתעדכן אוטומטית</div>
+    </div>
+    <section id="timeline" class="report-stream" aria-live="polite">
+      <div class="stream-loading">טוען את דיווחי הכתבים...</div>
+    </section>
+    <div class="stream-end">סוף העדכונים כרגע · SPORTO</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="./index.html">SPORT<span>O</span></a>
+      <p>SPORTO — כל הספורט. כל הסיפורים. במקום אחד.</p>
+      <a href="./index.html">חזרה לעמוד הבית</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { supabase } from './supabase.js';
+    const root = document.getElementById('timeline');
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[char]));
+
+    function render(rows) {
+      if (!rows.length) {
+        root.innerHTML = '<div class="stream-empty"><strong>אין כרגע דיווחים חיים</strong><p>כשכתבי SPORTO יפרסמו עדכונים, הם יופיעו כאן.</p></div>';
+        return;
+      }
+      root.innerHTML = rows.map((item, index) => {
+        const date = new Date(item.created_at);
+        const time = date.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+        const day = date.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+        const initial = esc((item.author_name || 'כ').trim().slice(0,1));
+        return '<article class="report-card">' +
+          '<div class="report-card-rail"><time>' + time + '</time><span class="rail-dot"></span></div>' +
+          '<div class="report-card-content">' +
+            '<div class="report-card-top"><div class="reporter-avatar">' + initial + '</div>' +
+              '<div class="reporter-details"><strong>' + esc(item.author_name || 'כתב SPORTO') + '</strong><span>' + day + '</span></div>' +
+              (item.is_live ? '<span class="live-tag">LIVE</span>' : '') +
+            '</div>' +
+            (item.headline ? '<h2>' + esc(item.headline) + '</h2>' : '') +
+            '<p class="report-text">' + esc(item.message).replace(/\n/g,'<br>') + '</p>' +
+            (item.image_url ? '<a class="report-image-link" href="' + esc(item.image_url) + '" target="_blank" rel="noopener"><img src="' + esc(item.image_url) + '" alt="תמונה מצורפת לדיווח" loading="lazy"></a>' : '') +
+          '</div></article>';
+      }).join('');
+    }
+
+    async function load() {
+      const { data, error } = await supabase.from('reporter_chat')
+        .select('id,author_name,message,created_at,headline,image_url,is_live')
+        .order('created_at',{ascending:false}).limit(100);
+      if (error) {
+        root.innerHTML = '<div class="stream-empty"><strong>לא ניתן לטעון את הדיווחים</strong><p>יש לבדוק את הרשאות הקריאה של reporter_chat ב-Supabase.</p></div>';
+        return;
+      }
+      render(data || []);
+    }
+
+    await load();
+    supabase.channel('sporto-reporters-public')
+      .on('postgres_changes',{event:'*',schema:'public',table:'reporter_chat'},load)
+      .subscribe();
+  </script>
+</body>
+</html>
