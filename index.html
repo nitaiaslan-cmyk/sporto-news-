@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTO | חדשות הספורט</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#171717;font-family:Arial,sans-serif}
+header{background:#101820;color:white}
+.top{max-width:1200px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font-size:34px;font-weight:900;letter-spacing:-2px}
+.logo span{color:#e63946}
+nav{background:#202c38;padding:13px 20px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:#e63946}
+.breaking{background:#e63946;color:white;padding:11px 5%;font-weight:bold}
+.container{max-width:1200px;margin:30px auto;padding:0 20px}
+h2{font-size:23px;border-right:5px solid #e63946;padding-right:12px}
+.hero{background:linear-gradient(90deg,#111827,#293d50);color:white;padding:45px 35px;border-radius:8px;min-height:280px;display:flex;flex-direction:column;justify-content:end}
+.hero small{color:#ff6872;font-weight:bold}
+.hero h1{font-size:38px;margin:12px 0}
+.hero p{color:#ddd;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border-radius:7px;overflow:hidden;border:1px solid #e5e7eb}
+.photo{height:155px;background:#d8e0e8;display:flex;align-items:center;justify-content:center;color:#526273;font-weight:bold}
+.content{padding:17px}
+.content small{color:#e63946;font-weight:bold}
+.content h3{font-size:19px;margin:10px 0}
+.content p{font-size:14px;color:#666;line-height:1.6}
+footer{background:#101820;color:white;text-align:center;padding:30px;margin-top:50px}
+@media(max-width:750px){
+.grid{grid-template-columns:1fr}
+.hero h1{font-size:28px}
+nav{gap:16px}
+.top{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">SPORT<span>O</span></div>
+<div>חדשות הספורט בישראל ובעולם</div>
+</div>
+<nav>
+<a href="#">ראשי</a>
+<a href="#israel">ליגת העל</a>
+<a href="#israel">כדורגל ישראלי</a>
+<a href="#world">כדורגל עולמי</a>
+<a href="#basketball">כדורסל</a>
+<a href="#other">ענפים נוספים</a>
+</nav>
+</header>
+
+<div class="breaking">
+מבזקי SPORTO | כל החדשות במקום אחד
+</div>
+
+<main class="container">
+<section class="hero">
+<small>SPORTO | הסיפור המרכזי</small>
+<h1>הבית של אוהדי הספורט</h1>
+<p>כל החדשות, התוצאות, ההעברות והסיפורים החשובים מהספורט הישראלי והעולמי.</p>
+</section>
+
+<section id="israel">
+<h2>ליגת העל והכדורגל הישראלי</h2>
+<div class="grid">
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>ליגת העל</small>
+<h3>החדשות החמות של הכדורגל הישראלי</h3>
+<p>כאן יופיעו דיווחים, חדשות, ראיונות ועדכונים מהקבוצות בישראל.</p>
+</div>
+</article>
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>נבחרת ישראל</small>
+<h3>כל העדכונים מנבחרת ישראל</h3>
+<p>סגלים, משחקים, הכנות וחדשות מהנבחרת.</p>
+</div>
+</article>
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>העברות</small>
+<h3>חלון ההעברות בכדורגל הישראלי</h3>
+<p>החתמות, מועמדים לעבור ושינויים בסגלים.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="world">
+<h2>כדורגל עולמי</h2>
+<div class="grid">
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>ליגת האלופות</small>
+<h3>כל מה שקורה באירופה</h3>
+<p>חדשות, תוצאות וסיקורים מהמפעלים הגדולים.</p>
+</div>
+</article>
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>פרמייר ליג</small>
+<h3>הכדורגל האנגלי</h3>
+<p>עדכונים מהקבוצות והשחקנים באנגליה.</p>
+</div>
+</article>
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>כדורגל עולמי</small>
+<h3>החדשות מרחבי העולם</h3>
+<p>הסיפורים הגדולים של הכדורגל העולמי.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="basketball">
+<h2>כדורסל</h2>
+<div class="grid">
+<article class="card">
+<div class="photo">תמונת כתבה</div>
+<div class="content">
+<small>כדורסל ישראלי</small>
+<h3>חדשות הכדורסל בישראל</h3>
+<p>מכבי תל אביב, הפועל ירושלים וכל הליגה.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="other">
+<h2>ענפי ספורט נוספים</h2>
+<p>טניס, אתלטיקה, ספורט אולימפי ועוד.</p>
+</section>
+</main>
+
+<footer>
+<div class="logo">SPORT<span>O</span></div>
+<p>חדשות הספורט בישראל ובעולם</p>
+<p>© SPORTO 2027</p>
+</footer>
+
+</body>
+</html>
