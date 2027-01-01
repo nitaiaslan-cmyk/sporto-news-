@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPORTO | מערכת ניהול</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f2f4;color:#202020;font-family:Arial}
+header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:900}
+.logo span{color:#e31b32}
+header small{color:#ccc}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 70px)}
+aside{background:#222;color:white;padding:20px 12px}
+aside button{display:block;width:100%;padding:14px;border:0;background:none;color:white;text-align:right;font-size:15px;cursor:pointer}
+aside button:hover,aside button.active{background:#d7192d}
+main{padding:28px;max-width:1200px;width:100%;margin:auto}
+h1{font-size:27px}
+.panel{background:white;padding:22px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 8px #0000000a}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ddd;border-radius:5px;font:inherit}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:bold}
+.btn{background:#d7192d;color:white;border:0;padding:12px 20px;border-radius:5px;cursor:pointer;font-weight:bold}
+.btn.dark{background:#222}
+.btn.green{background:#16834a}
+.btn.gray{background:#777}
+.article{border-bottom:1px solid #ddd;padding:15px 0}
+.article h3{margin:5px 0}
+.article small{color:#777}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.status{font-weight:bold;color:#d7192d}
+#notice{padding:12px;background:#eee;margin-bottom:15px;border-radius:5px}
+.chat{height:300px;overflow:auto;background:#f5f5f5;padding:12px;margin-bottom:12px}
+.message{background:white;padding:10px;margin-bottom:9px;border-radius:6px}
+.message small{color:#d7192d;font-weight:bold}
+.hidden{display:none}
+@media(max-width:700px){
+.layout{grid-template-columns:1fr}
+aside{display:flex;overflow:auto;padding:5px}
+aside button{white-space:nowrap;width:auto}
+main{padding:15px}
+header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SPORT<span>O</span></div>
+ <small>מערכת ניהול ועריכה</small>
+</header>
+
+<div class="layout">
+<aside>
+ <button class="active" data-page="dashboard">לוח בקרה</button>
+ <button data-page="write">כתיבת כתבה</button>
+ <button data-page="articles">ניהול כתבות</button>
+ <button data-page="chat">צ'אט כתבים חי</button>
+ <button data-page="account">החשבון שלי</button>
+ <button id="logout">התנתקות</button>
+</aside>
+
+<main>
+<div id="notice">מתחבר למערכת...</div>
+
+<section id="dashboard">
+ <h1>לוח הבקרה</h1>
+ <div class="panel">
+  <h2>ברוכים הבאים למערכת SPORTO</h2>
+  <p>מכאן מנהלים את הכתבות ואת עדכוני הכתבים.</p>
+ </div>
+ <div class="panel">
+  <h3>סטטיסטיקת מערכת</h3>
+  <p id="stats">טוען נתונים...</p>
+ </div>
+</section>
+
+<section id="write" class="hidden">
+ <h1>כתיבת כתבה חדשה</h1>
+ <div class="panel">
+  <form id="articleForm">
+   <label>כותרת הכתבה</label>
+   <input id="title" required maxlength="180" placeholder="הכנס כותרת">
+
+   <label>תקציר</label>
+   <textarea id="summary" required maxlength="500" placeholder="תקציר קצר לכתבה"></textarea>
+
+   <label>תמונה ראשית</label>
+   <input id="image" type="file" accept="image/*">
+
+   <label>קטגוריה</label>
+   <select id="category">
+    <option>כדורגל ישראלי</option>
+    <option>כדורגל עולמי</option>
+    <option>ליגת העל</option>
+    <option>נבחרת ישראל</option>
+    <option>כדורסל</option>
+    <option>ענפים נוספים</option>
+   </select>
+
+   <label>תוכן הכתבה</label>
+   <textarea id="content" required placeholder="כתוב כאן את תוכן הכתבה"></textarea>
+
+   <button class="btn" type="submit">שליחת כתבה למערכת</button>
+  </form>
+ </div>
+</section>
+
+<section id="articles" class="hidden">
+ <h1>ניהול כתבות</h1>
+ <div class="panel">
+  <button class="btn dark" id="refreshArticles">רענון כתבות</button>
+  <div id="articleList">טוען כתבות...</div>
+ </div>
+</section>
+
+<section id="chat" class="hidden">
+ <h1>צ'אט הכתבים בשידור חי</h1>
+ <div class="panel">
+  <div class="chat" id="chatMessages"></div>
+  <form id="chatForm">
+   <input id="chatInput" required maxlength="1000" placeholder="כתוב עדכון למערכת...">
+   <button class="btn" type="submit">שליחת עדכון</button>
+  </form>
+ </div>
+</section>
+
+<section id="account" class="hidden">
+ <h1>החשבון שלי</h1>
+ <div class="panel">
+  <p>שם: <b id="userName">טוען...</b></p>
+  <p>תפקיד: <b id="userRole">טוען...</b></p>
+  <p>דוא"ל: <b id="userEmail">טוען...</b></p>
+ </div>
+</section>
+</main>
+</div>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const notice = document.getElementById('notice');
+let user = null;
+let profile = null;
+let chatSubscription = null;
+
+function showNotice(text) {
+ notice.textContent = text;
+}
+
+function escapeHTML(value) {
+ return String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function isEditor() {
+ return profile && ['admin','editor'].includes(profile.role);
+}
+
+async function start() {
+ const {data,error} = await supabase.auth.getUser();
+ if(error || !data.user) {
+  location.href = './login.html';
+  return;
+ }
+ user = data.user;
+
+ const {data: p,error: profileError} = await supabase
+  .from('profiles')
+  .select('*')
+  .eq('id',user.id)
+  .single();
+
+ if(profileError || !p) {
+  showNotice('לא נמצא פרופיל צוות. פנה למנהל המערכת.');
+  return;
+ }
+
+ profile = p;
+ document.getElementById('userName').textContent = p.full_name;
+ document.getElementById('userRole').textContent = p.role;
+ document.getElementById('userEmail').textContent = user.email;
+ showNotice('מחובר למערכת בתור ' + p.full_name);
+
+ await loadStats();
+ await loadArticles();
+ await loadChat();
+}
+
+document.querySelectorAll('aside button[data-page]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(button.dataset.page).classList.remove('hidden');
+  document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+ });
+});
+
+document.getElementById('logout').onclick = async()=>{
+ await supabase.auth.signOut();
+ location.href='./login.html';
+};
+
+async function loadStats() {
+ const {data,error} = await supabase
+  .from('articles')
+  .select('id,status');
+
+ if(error) {
+  document.getElementById('stats').textContent='לא ניתן לטעון נתונים';
+  return;
+ }
+
+ const published=data.filter(a=>a.status==='published').length;
+ const pending=data.filter(a=>a.status==='pending').length;
+ document.getElementById('stats').textContent=
+  `סה"כ כתבות: ${data.length} | פורסמו: ${published} | ממתינות: ${pending}`;
+}
+
+document.getElementById('articleForm').onsubmit=async e=>{
+ e.preventDefault();
+ const button=e.submitter;
+ button.disabled=true;
+ showNotice('שומר כתבה...');
+
+ try {
+  let imageUrl=null;
+  const file=document.getElementById('image').files[0];
+
+  if(file) {
+   if(!file.type.startsWith('image/') || file.size>8*1024*1024) {
+    throw new Error('יש לבחור תמונה עד 8MB.');
+   }
+
+   const ext=file.name.split('.').pop().toLowerCase();
+   const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
+
+   const {error: uploadError}=await supabase.storage
+    .from('article-images')
+    .upload(path,file,{contentType:file.type});
+
+   if(uploadError) throw uploadError;
+
+   const {data:urlData}=supabase.storage
+    .from('article-images')
+    .getPublicUrl(path);
+
+   imageUrl=urlData.publicUrl;
+  }
+
+  const {error}=await supabase.from('articles').insert({
+   title:document.getElementById('title').value.trim(),
+   summary:document.getElementById('summary').value.trim(),
+   content:document.getElementById('content').value.trim(),
+   category:document.getElementById('category').value,
+   image_url:imageUrl,
+   author_id:user.id,
+   author_name:profile.full_name,
+   status:'pending'
+  });
+
+  if(error) throw error;
+
+  e.target.reset();
+  showNotice('הכתבה נשלחה בהצלחה וממתינה לאישור.');
+  await loadArticles();
+  await loadStats();
+
+ } catch(error) {
+  showNotice('שגיאה: '+error.message);
+ } finally {
+  button.disabled=false;
+ }
+};
+
+async function loadArticles() {
+ const {data,error}=await supabase
+  .from('articles')
+  .select('*')
+  .order('created_at',{ascending:false});
+
+ const list=document.getElementById('articleList');
+
+ if(error) {
+  list.textContent='שגיאה בטעינת כתבות: '+error.message;
+  return;
+ }
+
+ if(!data.length) {
+  list.textContent='אין עדיין כתבות במערכת.';
+  return;
+ }
+
+ list.innerHTML=data.map(a=>`
+  <div class="article">
+   <h3>${escapeHTML(a.title)}</h3>
+   <small>${escapeHTML(a.author_name)} | ${escapeHTML(a.category)}</small>
+   <p>${escapeHTML(a.summary)}</p>
+   <p class="status">סטטוס: ${escapeHTML(a.status)}</p>
+   <div class="actions">
+    ${isEditor() && a.status!=='published'?
+     `<button class="btn green" data-publish="${a.id}">אישור ופרסום</button>`:''}
+    ${isEditor() && a.status!=='rejected'?
+     `<button class="btn gray" data-reject="${a.id}">דחיית כתבה</button>`:''}
+   </div>
+  </div>
+ `).join('');
+
+ list.querySelectorAll('[data-publish]').forEach(btn=>{
+  btn.onclick=()=>updateStatus(btn.dataset.publish,'published');
+ });
+ list.querySelectorAll('[data-reject]').forEach(btn=>{
+  btn.onclick=()=>updateStatus(btn.dataset.reject,'rejected');
+ });
+}
+
+async function updateStatus(id,status) {
+ const values={status};
+ if(status==='published') values.published_at=new Date().toISOString();
+
+ const {error}=await supabase.from('articles')
+  .update(values).eq('id',id);
+
+ if(error) {
+  showNotice('לא ניתן לעדכן: '+error.message);
+  return;
+ }
+
+ showNotice('סטטוס הכתבה עודכן.');
+ await loadArticles();
+ await loadStats();
+}
+
+document.getElementById('refreshArticles').onclick=loadArticles;
+
+async function loadChat() {
+ const box=document.getElementById('chatMessages');
+
+ const {data,error}=await supabase
+  .from('reporter_chat')
+  .select('*')
+  .order('created_at',{ascending:true})
+  .limit(100);
+
+ if(error) {
+  box.textContent='שגיאה בטעינת הצ chat: '+error.message;
+  return;
+ }
+
+ renderChat(data || []);
+
+ if(chatSubscription) await supabase.removeChannel(chatSubscription);
+
+ chatSubscription=supabase.channel('sporto-reporter-chat')
+  .on('postgres_changes',{
+   event:'INSERT',
+   schema:'public',
+   table:'reporter_chat'
+  },payload=>{
+   const message=payload.new;
+   const div=document.createElement('div');
+   div.className='message';
+   const name=document.createElement('small');
+   name.textContent=message.author_name+' | ';
+   const time=document.createElement('small');
+   time.textContent=new Date(message.created_at).toLocaleTimeString('he-IL');
+   const text=document.createElement('p');
+   text.textContent=message.message;
+   div.append(name,time,text);
+   box.append(div);
+   box.scrollTop=box.scrollHeight;
+  })
+  .subscribe();
+}
+
+function renderChat(messages) {
+ const box=document.getElementById('chatMessages');
+ box.replaceChildren();
+
+ messages.forEach(message=>{
+  const div=document.createElement('div');
+  div.className='message';
+  const name=document.createElement('small');
+  name.textContent=message.author_name+' | ';
+  const time=document.createElement('small');
+  time.textContent=new Date(message.created_at).toLocaleTimeString('he-IL');
+  const text=document.createElement('p');
+  text.textContent=message.message;
+  div.append(name,time,text);
+  box.append(div);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById('chatForm').onsubmit=async e=>{
+ e.preventDefault();
+ const input=document.getElementById('chatInput');
+ const message=input.value.trim();
+ if(!message) return;
+
+ const {error}=await supabase.from('reporter_chat').insert({
+  author_id:user.id,
+  author_name:profile.full_name,
+  message
+ });
+
+ if(error) {
+  showNotice('שגיאה בשליחת הודעה: '+error.message);
+  return;
+ }
+
+ input.value='';
+};
+
+start();
+</script>
+</body>
+</html>
