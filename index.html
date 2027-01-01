@@ -3,154 +3,146 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPORTO | חדשות הספורט</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f4f6;color:#171717;font-family:Arial,sans-serif}
-header{background:#101820;color:white}
-.top{max-width:1200px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
-.logo{font-size:34px;font-weight:900;letter-spacing:-2px}
-.logo span{color:#e63946}
-nav{background:#202c38;padding:13px 20px;display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
-nav a:hover{color:#e63946}
-.breaking{background:#e63946;color:white;padding:11px 5%;font-weight:bold}
-.container{max-width:1200px;margin:30px auto;padding:0 20px}
-h2{font-size:23px;border-right:5px solid #e63946;padding-right:12px}
-.hero{background:linear-gradient(90deg,#111827,#293d50);color:white;padding:45px 35px;border-radius:8px;min-height:280px;display:flex;flex-direction:column;justify-content:end}
-.hero small{color:#ff6872;font-weight:bold}
-.hero h1{font-size:38px;margin:12px 0}
-.hero p{color:#ddd;max-width:600px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border-radius:7px;overflow:hidden;border:1px solid #e5e7eb}
-.photo{height:155px;background:#d8e0e8;display:flex;align-items:center;justify-content:center;color:#526273;font-weight:bold}
-.content{padding:17px}
-.content small{color:#e63946;font-weight:bold}
-.content h3{font-size:19px;margin:10px 0}
-.content p{font-size:14px;color:#666;line-height:1.6}
-footer{background:#101820;color:white;text-align:center;padding:30px;margin-top:50px}
+body{margin:0;background:#f3f3f3;color:#171717;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+.top{background:#fff;border-bottom:1px solid #ddd}
+.container{max-width:1200px;margin:auto;padding:0 18px}
+.header{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:36px;font-weight:1000;letter-spacing:-2px}
+.logo span{color:#df1728}
+.header-right{display:flex;gap:18px;align-items:center;font-size:14px}
+.login{background:#e21b2d;color:#fff;padding:11px 17px;font-weight:bold}
+nav{background:#181818;color:white}
+.nav{display:flex;gap:0;overflow:auto;white-space:nowrap}
+.nav a{padding:16px 19px;font-size:14px;font-weight:bold}
+.nav a:hover{background:#d7192d}
+.breaking{background:#d7192d;color:white;padding:12px 0;font-weight:bold}
+.breaking b{background:#fff;color:#d7192d;padding:5px 9px;margin-left:12px}
+main{padding-top:24px;padding-bottom:50px}
+.section-title{border-right:5px solid #d7192d;padding-right:12px;font-size:23px;margin:25px 0 16px}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:15px}
+.hero-main{background:#222;position:relative;min-height:360px;color:white;display:flex;align-items:end;overflow:hidden}
+.hero-main img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.75}
+.hero-main .content{position:relative;padding:25px;background:linear-gradient(transparent,rgba(0,0,0,.85));width:100%}
+.tag{background:#d7192d;color:white;padding:5px 9px;font-size:12px;font-weight:bold}
+.hero-main h1{font-size:32px;line-height:1.3;margin:14px 0 5px}
+.hero-side{display:grid;gap:15px}
+.side-card{background:white;display:flex;min-height:172px;overflow:hidden}
+.side-card img{width:43%;object-fit:cover}
+.side-card div{padding:15px}
+.side-card h3{font-size:18px;line-height:1.4;margin:9px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news-card{background:white}
+.news-card img{width:100%;height:185px;object-fit:cover}
+.news-card .body{padding:15px}
+.news-card h3{font-size:19px;line-height:1.4;margin:9px 0}
+.live{background:white;border-top:4px solid #d7192d;padding:20px}
+.live-head{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:bold}
+.dot{width:10px;height:10px;background:red;border-radius:50%}
+.update{border-bottom:1px solid #ddd;padding:16px 0}
+.time{color:#d7192d;font-weight:bold}
+footer{background:#171717;color:white;padding:30px;text-align:center}
 @media(max-width:750px){
-.grid{grid-template-columns:1fr}
-.hero h1{font-size:28px}
-nav{gap:16px}
-.top{justify-content:center}
+ .header{height:65px}.logo{font-size:30px}
+ .header-right{gap:8px}.header-right span{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero-main{min-height:270px}
+ .hero-main h1{font-size:25px}
+ .hero-side{grid-template-columns:1fr 1fr}
+ .side-card{display:block}
+ .side-card img{width:100%;height:110px}
+ .side-card div{padding:9px}
+ .side-card h3{font-size:14px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .news-card img{height:120px}
+ .news-card .body{padding:10px}
+ .news-card h3{font-size:15px}
 }
 </style>
 </head>
 <body>
-
-<header>
 <div class="top">
-<div class="logo">SPORT<span>O</span></div>
-<div>חדשות הספורט בישראל ובעולם</div>
+ <div class="container header">
+  <a class="logo" href="#">SPORT<span>O</span></a>
+  <div class="header-right">
+   <span>חדשות הספורט בישראל ובעולם</span>
+   <a class="login" href="login.html">כניסת כתבים</a>
+  </div>
+ </div>
 </div>
 <nav>
-<a href="#">ראשי</a>
-<a href="#israel">ליגת העל</a>
-<a href="#israel">כדורגל ישראלי</a>
-<a href="#world">כדורגל עולמי</a>
-<a href="#basketball">כדורסל</a>
-<a href="#other">ענפים נוספים</a>
+ <div class="container nav">
+  <a href="#">ראשי</a>
+  <a href="#">ליגת העל</a>
+  <a href="#">נבחרת ישראל</a>
+  <a href="#">כדורגל עולמי</a>
+  <a href="#">ליגת האלופות</a>
+  <a href="#">כדורסל</a>
+  <a href="#">ענפים נוספים</a>
+ </div>
 </nav>
-</header>
-
 <div class="breaking">
-מבזקי SPORTO | כל החדשות במקום אחד
+ <div class="container"><b>מבזק</b> ברוכים הבאים ל־SPORTO — כל חדשות הספורט במקום אחד</div>
 </div>
-
 <main class="container">
-<section class="hero">
-<small>SPORTO | הסיפור המרכזי</small>
-<h1>הבית של אוהדי הספורט</h1>
-<p>כל החדשות, התוצאות, ההעברות והסיפורים החשובים מהספורט הישראלי והעולמי.</p>
-</section>
+ <div class="hero">
+  <a class="hero-main" href="#">
+   <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1100" alt="אצטדיון כדורגל">
+   <div class="content">
+    <span class="tag">הכתבה המרכזית</span>
+    <h1>ברוכים הבאים ל־SPORTO</h1>
+    <p>כל העדכונים, החדשות והסיפורים מעולם הספורט.</p>
+   </div>
+  </a>
+  <div class="hero-side">
+   <article class="side-card">
+    <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=500" alt="">
+    <div><span class="tag">כדורגל</span><h3>כל מה שקורה בכדורגל הישראלי</h3></div>
+   </article>
+   <article class="side-card">
+    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500" alt="">
+    <div><span class="tag">כדורסל</span><h3>חדשות ועדכונים מעולם הכדורסל</h3></div>
+   </article>
+  </div>
+ </div>
 
-<section id="israel">
-<h2>ליגת העל והכדורגל הישראלי</h2>
-<div class="grid">
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>ליגת העל</small>
-<h3>החדשות החמות של הכדורגל הישראלי</h3>
-<p>כאן יופיעו דיווחים, חדשות, ראיונות ועדכונים מהקבוצות בישראל.</p>
-</div>
-</article>
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>נבחרת ישראל</small>
-<h3>כל העדכונים מנבחרת ישראל</h3>
-<p>סגלים, משחקים, הכנות וחדשות מהנבחרת.</p>
-</div>
-</article>
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>העברות</small>
-<h3>חלון ההעברות בכדורגל הישראלי</h3>
-<p>החתמות, מועמדים לעבור ושינויים בסגלים.</p>
-</div>
-</article>
-</div>
-</section>
+ <h2 class="section-title">חדשות הספורט</h2>
+ <div class="grid">
+  <article class="news-card">
+   <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600" alt="">
+   <div class="body"><span class="tag">כדורגל ישראלי</span><h3>כל העדכונים מליגת העל במקום אחד</h3></div>
+  </article>
+  <article class="news-card">
+   <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600" alt="">
+   <div class="body"><span class="tag">כדורגל עולמי</span><h3>החדשות והסיפורים מהליגות הגדולות</h3></div>
+  </article>
+  <article class="news-card">
+   <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600" alt="">
+   <div class="body"><span class="tag">כדורסל</span><h3>כל מה שחדש על הפרקט</h3></div>
+  </article>
+ </div>
 
-<section id="world">
-<h2>כדורגל עולמי</h2>
-<div class="grid">
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>ליגת האלופות</small>
-<h3>כל מה שקורה באירופה</h3>
-<p>חדשות, תוצאות וסיקורים מהמפעלים הגדולים.</p>
-</div>
-</article>
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>פרמייר ליג</small>
-<h3>הכדורגל האנגלי</h3>
-<p>עדכונים מהקבוצות והשחקנים באנגליה.</p>
-</div>
-</article>
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>כדורגל עולמי</small>
-<h3>החדשות מרחבי העולם</h3>
-<p>הסיפורים הגדולים של הכדורגל העולמי.</p>
-</div>
-</article>
-</div>
-</section>
-
-<section id="basketball">
-<h2>כדורסל</h2>
-<div class="grid">
-<article class="card">
-<div class="photo">תמונת כתבה</div>
-<div class="content">
-<small>כדורסל ישראלי</small>
-<h3>חדשות הכדורסל בישראל</h3>
-<p>מכבי תל אביב, הפועל ירושלים וכל הליגה.</p>
-</div>
-</article>
-</div>
-</section>
-
-<section id="other">
-<h2>ענפי ספורט נוספים</h2>
-<p>טניס, אתלטיקה, ספורט אולימפי ועוד.</p>
-</section>
+ <h2 class="section-title">שידור חי | כתבי SPORTO</h2>
+ <section class="live">
+  <div class="live-head"><span class="dot"></span> עדכונים חיים</div>
+  <div class="update">
+   <span class="time">SPORTO</span>
+   <p>כאן יופיעו עדכונים שוטפים של כתבי המערכת בזמן אמת.</p>
+  </div>
+  <div class="update">
+   <span class="time">מערכת SPORTO</span>
+   <p>חדשות, דיווחים ותמונות מהשטח — בקרוב.</p>
+  </div>
+ </section>
 </main>
-
 <footer>
-<div class="logo">SPORT<span>O</span></div>
-<p>חדשות הספורט בישראל ובעולם</p>
-<p>© SPORTO 2027</p>
+ <div class="logo">SPORT<span>O</span></div>
+ <p>SPORTO | הספורט מדבר כאן</p>
 </footer>
-
 </body>
 </html>
+
