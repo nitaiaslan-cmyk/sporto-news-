@@ -80,7 +80,7 @@ async function loadLive(){
  if(error&&/is_live|schema cache|column/i.test(error.message)){({data,error}=await supabase.from('reporter_chat').select('id,author_name,message,headline,image_url,created_at').order('created_at',{ascending:false}).limit(3))}
  if(error){$('livePreview').innerHTML='<p class="muted">הדיווחים החיים אינם זמינים כרגע.</p>';return}
  if(!data?.length){$('livePreview').innerHTML='<p class="muted">אין כרגע דיווחים. עדכוני הכתבים יופיעו כאן עם פרסומם.</p>';return}
- $('livePreview').innerHTML=data.map(x=>'<article class="reporter-message"><div class="reporter-message-head"><strong>'+esc(x.author_name||'כתב SPORTO')+'</strong><time>'+new Date(x.created_at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</time>'+(x.is_live?'<span class="live-tag">LIVE</span>':'')+'</div>'+(x.headline?'<h3>'+esc(x.headline)+'</h3>':'')+'<p>'+esc(x.message)+'</p>'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="תמונה מצורפת לדיווח" loading="lazy">':'')+'</article>').join('');
+ $('livePreview').innerHTML=data.map(x=>'<article class="reporter-message"><div class="reporter-message-head"><div class="reporter-message-byline"><strong>'+esc(x.author_name||'כתב SPORTO')+'</strong><time>'+new Date(x.created_at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</time></div>'+(x.is_live?'<span class="live-tag">LIVE</span>':'')+'</div>'+(x.headline?'<h3>'+esc(x.headline)+'</h3>':'')+'<p>'+esc(x.message)+'</p>'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="תמונה מצורפת לדיווח" loading="lazy">':'')+'</article>').join('');
 }
 await Promise.all([loadArticles(),loadLive()]);
 supabase.channel('sporto-home-live').on('postgres_changes',{event:'*',schema:'public',table:'reporter_chat'},loadLive).subscribe();
