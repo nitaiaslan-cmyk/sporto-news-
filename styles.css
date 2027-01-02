@@ -92,3 +92,12 @@
  .reporter-message h3{font-size:12px}
  .reporter-message p{font-size:11px;line-height:1.55}
 }
+
+/* Reporter chat: WhatsApp text formatting and chronological flow */
+.reporter-chat{flex-direction:column!important}
+.reporter-message strong{font-weight:800}
+.reporter-message em{font-style:italic}
+.reporter-message del{text-decoration:line-through;color:#777}
+.reporter-message code{background:#f1f1f1;border-radius:4px;padding:1px 4px;font-family:monospace}
+.chat-edit{display:inline-block;margin-top:8px;border:0;border-radius:5px;background:#f1f0ec;color:#555;padding:5px 9px;font-size:10px;font-weight:700;cursor:pointer}
+.chat-edit:hover{background:#e3e0d9}
