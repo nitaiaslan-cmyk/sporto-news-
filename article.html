@@ -44,18 +44,43 @@ else{
   document.getElementById('articleDate').textContent=dateLabel(published);
   const paragraphs=String(data.content||'').trim().split(/\n{2,}/).filter(Boolean);
   const body=paragraphs.length?paragraphs.map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join(''):'<p>'+esc(data.summary||'')+'</p>';
-  root.innerHTML='<header class="article-heading"><span class="article-category">'+esc(data.category||'ספורט')+'</span><h1>'+esc(data.title)+'</h1><p class="article-summary">'+esc(data.summary||'')+'</p><div class="article-byline">'+esc(data.author_name||'מערכת SPORTO')+' · '+dateLabel(published)+'</div></header>'+(data.image_url?'<figure class="article-hero"><img src="'+esc(data.image_url)+'" alt="'+esc(data.title)+'"><figcaption>'+esc(data.title)+'</figcaption></figure>':'')+'<div class="article-body">'+body+'</div><div class="article-end"><span>SPORTO</span><button type="button" id="shareArticle" class="btn">שיתוף הכתבה</button><a href="./index.html">לכל חדשות הספורט ←</a></div>';
+  root.innerHTML='<header class="article-heading"><span class="article-category">'+esc(data.category||'ספורט')+'</span><h1>'+esc(data.title)+'</h1><p class="article-summary">'+esc(data.summary||'')+'</p><div class="article-byline">'+esc(data.author_name||'מערכת SPORTO')+' · '+dateLabel(published)+'</div></header>'+(data.image_url?'<figure class="article-hero"><img src="'+esc(data.image_url)+'" alt="'+esc(data.title)+'"><figcaption>'+esc(data.title)+'</figcaption></figure>':'')+'<div class="article-body">'+body+'</div><div class="article-end"><span>SPORTO</span><button type="button" id="shareArticle" class="btn">העתקת קישור לשיתוף</button><a href="./index.html">לכל חדשות הספורט ←</a></div>';
   const shareButton=document.getElementById('shareArticle');
   shareButton?.addEventListener('click',async()=>{
-   const shareData={title:data.title||'SPORTO',text:data.summary||data.title||'חדשות הספורט באתר SPORTO',url:shareUrl};
+   const originalText='העתקת קישור לשיתוף';
+   const copyFallback=()=>{
+    const field=document.createElement('textarea');
+    field.value=shareUrl;
+    field.setAttribute('readonly','');
+    field.style.position='fixed';
+    field.style.opacity='0';
+    field.style.pointerEvents='none';
+    document.body.appendChild(field);
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    let copied=false;
+    try{copied=document.execCommand('copy');}catch(_){}
+    field.remove();
+    return copied;
+   };
+   shareButton.disabled=true;
    try{
-    if(navigator.share){await navigator.share(shareData);return;}
-    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);shareButton.textContent='קישור השיתוף הועתק ✓';return;}
-    prompt('העתק את קישור השיתוף לוואטסאפ:',shareUrl);
-   }catch(e){
-    if(e?.name==='AbortError')return;
-    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);shareButton.textContent='קישור השיתוף הועתק ✓';return;}}catch(_){}
-    prompt('העתק את קישור השיתוף לוואטסאפ:',shareUrl);
+    if(navigator.clipboard&&window.isSecureContext){
+     await navigator.clipboard.writeText(shareUrl);
+    }else if(!copyFallback()){
+     throw new Error('clipboard unavailable');
+    }
+    shareButton.textContent='הקישור הועתק ✓';
+   }catch(_){
+    if(copyFallback()){
+     shareButton.textContent='הקישור הועתק ✓';
+    }else{
+     shareButton.textContent='העתק קישור';
+     window.prompt('העתק את הקישור לשיתוף:',shareUrl);
+    }
+   }finally{
+    shareButton.disabled=false;
+    window.setTimeout(()=>{if(shareButton.isConnected)shareButton.textContent=originalText;},2500);
    }
   });
 
