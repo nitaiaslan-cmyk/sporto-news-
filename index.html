@@ -80,7 +80,7 @@ async function loadLive(){
  if(error&&/is_live|schema cache|column/i.test(error.message)){({data,error}=await supabase.from('reporter_chat').select('id,author_name,message,headline,image_url,created_at').order('created_at',{ascending:false}).limit(3))}
  if(error){$('livePreview').innerHTML='<p class="muted">הדיווחים החיים אינם זמינים כרגע.</p>';return}
  if(!data?.length){$('livePreview').innerHTML='<p class="muted">אין כרגע דיווחים. עדכוני הכתבים יופיעו כאן עם פרסומם.</p>';return}
- const formatChat=value=>esc(value).replace(/```([\s\S]+?)```/g,'<code>$1</code>').replace(/\*([^*\n]+)\*/g,'<strong>$1</strong>').replace(/_([^_\n]+)_/g,'<em>$1</em>').replace(/~([^~\n]+)~/g,'<del>$1</del>').replace(/\n/g,'<br>');
+ const formatChat=value=>{return esc(value).split('\n').map(line=>{const quoted=line.startsWith('&gt;');if(quoted)line=line.replace(/^&gt;\s?/,'');line=line.replace(/\*([^*\n]+)\*/g,'<strong>$1</strong>').replace(/_([^_\n]+)_/g,'<em>$1</em>').replace(/~([^~\n]+)~/g,'<del>$1</del>').replace(/```([^\n]+?)```/g,'<code>$1</code>');return quoted?'<span class="chat-quote">'+line+'</span>':line}).join('<br>')};
  $('livePreview').innerHTML=data.reverse().map(x=>'<article class="reporter-message"><div class="reporter-message-head"><div class="reporter-message-byline"><strong>'+esc(x.author_name||'כתב SPORTO')+'</strong><time>'+new Date(x.created_at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</time></div>'+(x.is_live?'<span class="live-tag">LIVE</span>':'')+'</div>'+(x.headline?'<h3>'+formatChat(x.headline)+'</h3>':'')+'<p>'+formatChat(x.message)+'</p>'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="תמונה מצורפת לדיווח" loading="lazy">':'')+'</article>').join('');
 }
 await Promise.all([loadArticles(),loadLive()]);
