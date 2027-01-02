@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nitaiaslan-cmyk.github.io/sporto-news-/sitemap.xml
