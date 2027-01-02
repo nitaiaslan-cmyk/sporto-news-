@@ -103,3 +103,9 @@
 .chat-edit:hover{background:#e3e0d9}
 
 .chat-format-help{margin:-9px 0 14px;color:#858585;font-size:11px;line-height:1.5}
+
+
+/* WhatsApp-style quoted lines in reporter updates */
+.chat-quote{display:block;box-sizing:border-box;border-right:3px solid #aaa;background:#f1f1ef;color:#666;padding:6px 10px;margin:5px 0;border-radius:3px;font-size:.95em;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.public-message .chat-quote{background:#f2f1ee}
+@media(max-width:600px){.chat-quote{padding:5px 8px;margin:4px 0}}
