@@ -75,7 +75,7 @@ forgot.addEventListener('click', async () => {
   forgot.disabled = true;
   msg.className = 'muted';
   msg.textContent = 'שולח קישור לאיפוס סיסמה...';
-  const redirectTo = location.origin + location.pathname + '?reset=1';
+  const redirectTo = 'https://nitaiaslan-cmyk.github.io/sporto-news-/login.html?reset=1';
   const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo });
   forgot.disabled = false;
   if (error) {
