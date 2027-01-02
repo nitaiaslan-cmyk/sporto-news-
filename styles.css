@@ -75,3 +75,20 @@
 .live-preview .reporter-message{width:fit-content;max-width:96%;min-width:0;padding:8px 11px}
 .live-preview .reporter-message p{font-size:12px;line-height:1.5}
 .live-preview .reporter-message h3{font-size:13px}
+
+
+/* WhatsApp-inspired reporter message typography */
+.reporter-message{font-family:Arial,Heebo,sans-serif}
+.reporter-message-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.reporter-message-byline{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.reporter-message-head .reporter-message-byline strong{font-size:12px;font-weight:900;line-height:1.25;color:#16816b}
+.reporter-message-head time{font-size:9px;font-weight:500;color:#929292;line-height:1.2}
+.reporter-message h3{font-size:13px;font-weight:700;font-style:italic;line-height:1.4;color:#25292a;margin:5px 0 6px}
+.reporter-message p{font-size:12px;line-height:1.6;color:#343839}
+.reporter-message .live-tag{margin-right:auto;align-self:flex-start}
+@media(max-width:600px){
+ .reporter-message-head .reporter-message-byline strong{font-size:11px}
+ .reporter-message-head time{font-size:9px}
+ .reporter-message h3{font-size:12px}
+ .reporter-message p{font-size:11px;line-height:1.55}
+}
