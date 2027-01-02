@@ -38,7 +38,8 @@ else{
  if(error||!data){root.innerHTML='<div class="article-error"><h1>הכתבה לא זמינה</h1><p>ייתכן שהכתבה הוסרה או שעדיין לא פורסמה.</p><a class="btn" href="./index.html">חזרה לחדשות</a></div>';}
  else{
   const published=data.published_at||data.created_at;
-  const shareUrl='https://zylbnfzkldsiizlnhmnw.supabase.co/functions/v1/article-share?id='+encodeURIComponent(data.id);
+  const shortShareId=String(data.id).replace(/-/g,'').slice(0,8).toLowerCase();
+  const shareUrl='https://sporto-news.github.io/s/'+shortShareId+'/';
   document.title=data.title+' | SPORTO';
   document.querySelector('meta[name="description"]').content=data.summary||data.title;
   document.getElementById('articleDate').textContent=dateLabel(published);
