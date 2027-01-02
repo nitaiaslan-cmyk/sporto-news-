@@ -55,3 +55,11 @@
  .article-body{font-size:16px;line-height:1.85}
  .article-end{margin-top:26px}
 }
+
+@media(max-width:600px){
+ .nav-inner{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal}
+ .nav-link{flex:1 1 auto;justify-content:center;min-height:40px;padding:0 9px;font-size:11px}
+ .breaking-inner{flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
+ #breakingText{flex:1;min-width:0}
+ .breaking-inner>a{margin-right:0}
+}
