@@ -62,11 +62,11 @@ Deno.serve(async (req) => {
   const articleUrl = `${SITE}/article.html?id=${encodeURIComponent(String(data.id))}`;
   const shareUrl = `${requestUrl.origin}${requestUrl.pathname}?id=${encodeURIComponent(String(data.id))}`;
   const title = String(data.title || "חדשות הספורט");
-  const description = String(data.summary || title).replace(/\\s+/g, " ").trim().slice(0, 300);
+  const description = String(data.summary || title).replace(/\s+/g, " ").trim().slice(0, 300);
   const image = publicImageUrl(data.image_url);
-  const imageType = /\\.png(?:[?#]|$)/i.test(image) ? "image/png"
-    : /\\.jpe?g(?:[?#]|$)/i.test(image) ? "image/jpeg"
-    : /\\.webp(?:[?#]|$)/i.test(image) ? "image/webp"
+  const imageType = /\.png(?:[?#]|$)/i.test(image) ? "image/png"
+    : /\.jpe?g(?:[?#]|$)/i.test(image) ? "image/jpeg"
+    : /\.webp(?:[?#]|$)/i.test(image) ? "image/webp"
     : "image/svg+xml";
   const published = data.published_at || data.created_at || "";
   const safeTitle = esc(title);
