@@ -1,1 +1,149 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPORTO | כניסת כתבים</title><link rel="stylesheet" href="./styles.css"></head><body><div class="redline"></div><main class="auth-wrap"><section class="auth-card"><a class="brand brand-lockup" href="./index.html"><img src="./assets/sporto-mark.svg" alt=""><span>SPORTO</span></a><div class="section-kicker">SPORTO NEWSROOM</div><h1>כניסת כתבים ועורכים</h1><p class="muted">כניסה מאובטחת למערכת הכתבים והעורכים.</p><form id="loginForm"><label for="email">כתובת דוא״ל</label><input class="field" id="email" type="email" autocomplete="username" required placeholder="name@example.com"><label for="password">סיסמה</label><input class="field" id="password" type="password" autocomplete="current-password" required placeholder="הסיסמה שלך"><button class="btn" id="submit" type="submit" style="width:100%">כניסה למערכת</button></form><p id="message" class="error" role="status"></p><a class="muted" href="./index.html">חזרה לאתר SPORTO</a></section></main><script type="module">import{supabase}from'./supabase.js';const form=document.getElementById('loginForm'),msg=document.getElementById('message'),btn=document.getElementById('submit');const{data:{session}}=await supabase.auth.getSession();if(session)location.replace('./admin.html');form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;msg.className='error';msg.textContent='מתחבר...';const{data,error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error){msg.textContent='ההתחברות נכשלה: '+error.message;btn.disabled=false;return}const{data:profile,error:profileError}=await supabase.from('profiles').select('id,role').eq('id',data.user.id).maybeSingle();if(profileError||!profile||!['admin','editor','reporter'].includes(profile.role)){await supabase.auth.signOut();msg.textContent='לחשבון הזה אין הרשאת צוות. יש לפנות למנהל SPORTO.';btn.disabled=false;return}location.replace('./admin.html')});</script></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPORTO | כניסת כתבים</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="redline"></div>
+<main class="auth-wrap">
+<section class="auth-card">
+<a class="brand brand-lockup" href="./index.html"><img src="./assets/sporto-mark.svg" alt=""><span>SPORTO</span></a>
+<div class="section-kicker">SPORTO NEWSROOM</div>
+<h1 id="heading">כניסת כתבים ועורכים</h1>
+<p class="muted" id="intro">כניסה מאובטחת למערכת הכתבים והעורכים.</p>
+<form id="loginForm">
+<label for="email" id="emailLabel">כתובת דוא״ל</label>
+<input class="field" id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+<label for="password" id="passwordLabel">סיסמה</label>
+<input class="field" id="password" type="password" autocomplete="current-password" required placeholder="הסיסמה שלך">
+<button class="btn" id="submit" type="submit" style="width:100%">כניסה למערכת</button>
+</form>
+<button class="muted" id="forgot" type="button" style="display:block;margin:14px auto 0;background:none;border:0;text-decoration:underline;cursor:pointer">שכחתי סיסמה</button>
+<p id="message" class="error" role="status"></p>
+<a class="muted" href="./index.html">חזרה לאתר SPORTO</a>
+</section>
+</main>
+<script type="module">
+import { supabase } from './supabase.js';
+
+const form = document.getElementById('loginForm');
+const msg = document.getElementById('message');
+const btn = document.getElementById('submit');
+const forgot = document.getElementById('forgot');
+const email = document.getElementById('email');
+const password = document.getElementById('password');
+const heading = document.getElementById('heading');
+const intro = document.getElementById('intro');
+const passwordLabel = document.getElementById('passwordLabel');
+let recoveryMode = new URLSearchParams(location.search).get('reset') === '1';
+
+function showRecoveryMode() {
+  recoveryMode = true;
+  heading.textContent = 'בחירת סיסמה חדשה';
+  intro.textContent = 'בחר סיסמה חדשה לחשבון SPORTO שלך.';
+  email.required = false;
+  email.parentElement.querySelector('label')?.setAttribute('hidden', '');
+  email.hidden = true;
+  passwordLabel.textContent = 'סיסמה חדשה';
+  password.autocomplete = 'new-password';
+  password.placeholder = 'לפחות 8 תווים';
+  btn.textContent = 'שמירת סיסמה חדשה';
+  forgot.hidden = true;
+  msg.className = 'muted';
+  msg.textContent = '';
+}
+
+supabase.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') showRecoveryMode();
+});
+
+const { data: { session } } = await supabase.auth.getSession();
+if (recoveryMode) showRecoveryMode();
+else if (session) location.replace('./admin.html');
+
+forgot.addEventListener('click', async () => {
+  const address = email.value.trim();
+  if (!address) {
+    msg.className = 'error';
+    msg.textContent = 'יש להזין כתובת אימייל לפני בקשת איפוס.';
+    email.focus();
+    return;
+  }
+  forgot.disabled = true;
+  msg.className = 'muted';
+  msg.textContent = 'שולח קישור לאיפוס סיסמה...';
+  const redirectTo = location.origin + location.pathname + '?reset=1';
+  const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo });
+  forgot.disabled = false;
+  if (error) {
+    msg.className = 'error';
+    msg.textContent = 'שליחת קישור האיפוס נכשלה: ' + error.message;
+  } else {
+    msg.className = 'muted';
+    msg.textContent = 'אם החשבון קיים, נשלח אליו קישור לאיפוס סיסמה. בדוק גם בתיקיית הספאם.';
+  }
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  btn.disabled = true;
+  msg.className = 'error';
+  if (recoveryMode) {
+    if (password.value.length < 8) {
+      msg.textContent = 'הסיסמה החדשה חייבת להכיל לפחות 8 תווים.';
+      btn.disabled = false;
+      return;
+    }
+    msg.className = 'muted';
+    msg.textContent = 'שומר סיסמה חדשה...';
+    const { error } = await supabase.auth.updateUser({ password: password.value });
+    if (error) {
+      msg.className = 'error';
+      msg.textContent = 'עדכון הסיסמה נכשל: ' + error.message;
+      btn.disabled = false;
+      return;
+    }
+    msg.className = 'muted';
+    msg.textContent = 'הסיסמה עודכנה. אפשר להיכנס למערכת.';
+    history.replaceState({}, '', location.pathname);
+    recoveryMode = false;
+    email.hidden = false;
+    email.required = true;
+    email.parentElement.querySelector('label')?.removeAttribute('hidden');
+    passwordLabel.textContent = 'סיסמה';
+    password.autocomplete = 'current-password';
+    password.placeholder = 'הסיסמה שלך';
+    password.value = '';
+    heading.textContent = 'כניסת כתבים ועורכים';
+    intro.textContent = 'כניסה מאובטחת למערכת הכתבים והעורכים.';
+    btn.textContent = 'כניסה למערכת';
+    forgot.hidden = false;
+    btn.disabled = false;
+    return;
+  }
+  msg.textContent = 'מתחבר...';
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.value.trim(),
+    password: password.value
+  });
+  if (error) {
+    msg.textContent = 'ההתחברות נכשלה: ' + error.message;
+    btn.disabled = false;
+    return;
+  }
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles').select('id,role').eq('id', data.user.id).maybeSingle();
+  if (profileError || !profile || !['admin', 'editor', 'reporter'].includes(profile.role)) {
+    await supabase.auth.signOut();
+    msg.textContent = 'לחשבון הזה אין הרשאת צוות. יש לפנות למנהל SPORTO.';
+    btn.disabled = false;
+    return;
+  }
+  location.replace('./admin.html');
+});
+</script>
+</body>
+</html>
