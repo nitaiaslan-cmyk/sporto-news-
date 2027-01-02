@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151719">
+<meta name="description" content="כתבות, חדשות ופרשנות מעולם הספורט באתר SPORTO.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>כתבה | SPORTO</title>
+<link rel="icon" type="image/svg+xml" href="./assets/sporto-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="article-page">
+<div class="utility-bar"><div class="container utility-inner"><span>SPORTO · חדשות הספורט</span><span id="articleDate"></span></div></div>
+<header class="top-header"><div class="container top-header-inner">
+<a class="brand brand-lockup" href="./index.html" aria-label="SPORTO עמוד הבית"><img src="./assets/sporto-mark.svg" alt=""><span>SPORTO</span></a>
+<div class="header-tagline">חדשות. תוצאות. פרשנות.</div>
+<a class="header-live-link" href="./live.html"><i></i> דיווחים חיים</a>
+</div></header>
+<nav class="main-nav"><div class="container nav-inner"><a class="nav-link" href="./index.html">ראשי</a><a class="nav-link" href="./index.html#israel">כדורגל ישראלי</a><a class="nav-link" href="./index.html#world">כדורגל עולמי</a><a class="nav-link" href="./index.html#basketball">כדורסל</a><a class="nav-link nav-live" href="./live.html">LIVE</a></div></nav>
+<main class="container article-wrap">
+<a class="article-back" href="./index.html">← חזרה לכל החדשות</a>
+<article id="articleRoot" class="article-paper" aria-live="polite"><div class="article-loading">טוען את הכתבה...</div></article>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand brand-lockup footer-brand" href="./index.html"><img src="./assets/sporto-mark.svg" alt=""><span>SPORTO</span></a><p>SPORTO — חדשות. תוצאות. פרשנות.</p><a href="./live.html">דיווחים חיים</a></div></footer>
+<script type="module">
+import { supabase } from './supabase.js';
+const root=document.getElementById('articleRoot');
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateLabel=value=>value?new Date(value).toLocaleString('he-IL',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const id=new URLSearchParams(location.search).get('id');
+if(!id){root.innerHTML='<div class="article-error"><h1>לא נבחרה כתבה</h1><p>חזור לעמוד הראשי ובחר כתבה לקריאה.</p><a class="btn" href="./index.html">לעמוד הראשי</a></div>';}
+else{
+ const {data,error}=await supabase.from('articles').select('id,title,summary,content,image_url,category,author_name,published_at,created_at').eq('id',id).eq('status','published').maybeSingle();
+ if(error||!data){root.innerHTML='<div class="article-error"><h1>הכתבה לא זמינה</h1><p>ייתכן שהכתבה הוסרה או שעדיין לא פורסמה.</p><a class="btn" href="./index.html">חזרה לחדשות</a></div>';}
+ else{
+  const published=data.published_at||data.created_at;
+  document.title=data.title+' | SPORTO';
+  document.querySelector('meta[name="description"]').content=data.summary||data.title;
+  document.getElementById('articleDate').textContent=dateLabel(published);
+  const paragraphs=String(data.content||'').trim().split(/\n{2,}/).filter(Boolean);
+  const body=paragraphs.length?paragraphs.map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join(''):'<p>'+esc(data.summary||'')+'</p>';
+  root.innerHTML='<header class="article-heading"><span class="article-category">'+esc(data.category||'ספורט')+'</span><h1>'+esc(data.title)+'</h1><p class="article-summary">'+esc(data.summary||'')+'</p><div class="article-byline">'+esc(data.author_name||'מערכת SPORTO')+' · '+dateLabel(published)+'</div></header>'+(data.image_url?'<figure class="article-hero"><img src="'+esc(data.image_url)+'" alt="'+esc(data.title)+'"><figcaption>'+esc(data.title)+'</figcaption></figure>':'')+'<div class="article-body">'+body+'</div><div class="article-end"><span>SPORTO</span><a href="./index.html">לכל חדשות הספורט ←</a></div>';
+ }
+}
+</script>
+</body></html>
