@@ -12,8 +12,8 @@
 <meta property="og:title" content="SPORTO | חדשות הספורט">
 <meta property="og:description" content="חדשות, תוצאות, פרשנות ודיווחים חיים מעולם הספורט בישראל ובעולם.">
 <meta property="og:url" content="https://sporto-news.github.io/">
-<meta property="og:image" content="https://sporto-news.github.io/assets/sporto-mark.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sporto-news.github.io/assets/sporto-social.svg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SPORTO | חדשות הספורט">
 <meta name="twitter:description" content="חדשות, תוצאות ודיווחים חיים מעולם הספורט.">
 <title>SPORTO – חדשות ספורט, תוצאות ודיווחים חיים</title>
@@ -66,7 +66,7 @@ async function loadArticles(){
  if(error||!data?.length){$('leadStory').querySelector('.lead-overlay').innerHTML='<span class="category-pill">SPORTO</span><h2>'+(error?'הכתבות אינן זמינות כרגע':'הסיפור הבא מתחיל כאן')+'</h2><p>כתבות שיאושרו לפרסום יופיעו כאן.</p>';$('topStories').innerHTML='<div class="empty-news">אין כרגע כתבות להצגה.</div>';return}
  const first=data[0];const lead=$('leadStory');
  if(first.image_url)lead.style.backgroundImage='linear-gradient(0deg,rgba(7,18,31,.96),rgba(7,18,31,.04) 82%),url("'+esc(first.image_url)+'")';
- lead.querySelector('.lead-overlay').innerHTML='<span class="category-pill">'+esc(first.category||'הסיפור המרכזי')+'</span><h2>'+esc(first.title)+'</h2><p>'+esc(first.summary||'')+'</p><div class="lead-meta">'+esc(first.author_name||'מערכת SPORTO')+' · '+dateLabel(first.published_at||first.created_at)+'</div><span class="lead-read-more">לכתבה המלאה ←</span>';lead.tabIndex=0;lead.setAttribute('role','link');lead.setAttribute('aria-label','לקריאת הכתבה: '+first.title);lead.onclick=()=>location.href='./article.html?id='+encodeURIComponent(first.id);lead.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lead.click()}};
+ lead.querySelector('.lead-overlay').innerHTML='<span class="category-pill">'+esc(first.category||'הסיפור המרכזי')+'</span><h2>'+esc(first.title)+'</h2><p>'+esc(first.summary||'')+'</p><div class="lead-meta">'+esc(first.author_name||'מערכת SPORTO')+' · '+dateLabel(first.published_at||first.created_at)+'</div><span class="lead-read-more">לכתבה המלאה ←</span>';lead.tabIndex=0;lead.setAttribute('role','link');lead.setAttribute('aria-label','לקריאת הכתבה: '+first.title);lead.onclick=()=>location.href='https://zylbnfzkldsiizlnhmnw.supabase.co/functions/v1/article-share?id='+encodeURIComponent(first.id);lead.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lead.click()}};
  $('topStories').innerHTML=data.slice(1,5).map(a=>'<a class="top-story" href="./article.html?id='+encodeURIComponent(a.id)+'">'+(a.image_url?'<img src="'+esc(a.image_url)+'" alt="" loading="lazy">':'<div class="top-story-placeholder">SPORTO</div>')+'<div class="top-story-copy"><span class="small-category">'+esc(a.category||'ספורט')+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.summary||'')+'</p><span class="story-meta">'+dateLabel(a.published_at||a.created_at)+'</span><span class="read-more">לקריאה ←</span></div></a>').join('')||'<div class="empty-news">הכתבה הבאה תופיע כאן.</div>';
  $('updatedAt').textContent='עודכן לאחרונה: '+dateLabel(first.published_at||first.created_at);$('breakingText').textContent=first.title;
  const has=(a,words)=>words.some(w=>(a.category||'').toLowerCase().includes(w));
