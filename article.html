@@ -44,14 +44,13 @@ else{
   document.getElementById('articleDate').textContent=dateLabel(published);
   const paragraphs=String(data.content||'').trim().split(/\n{2,}/).filter(Boolean);
   const body=paragraphs.length?paragraphs.map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join(''):'<p>'+esc(data.summary||'')+'</p>';
-  root.innerHTML='<header class="article-heading"><span class="article-category">'+esc(data.category||'ספורט')+'</span><h1>'+esc(data.title)+'</h1><p class="article-summary">'+esc(data.summary||'')+'</p><div class="article-byline">'+esc(data.author_name||'מערכת SPORTO')+' · '+dateLabel(published)+'</div></header>'+(data.image_url?'<figure class="article-hero"><img src="'+esc(data.image_url)+'" alt="'+esc(data.title)+'"><figcaption>'+esc(data.title)+'</figcaption></figure>':'')+'<div class="article-body">'+body+'</div><div class="article-end"><span>SPORTO</span><button type="button" id="shareArticle" class="btn">שיתוף הכתבה</button><a href="./index.html">לכל חדשות הספורט ←</a></div>';
+  root.innerHTML='<header class="article-heading"><span class="article-category">'+esc(data.category||'ספורט')+'</span><h1>'+esc(data.title)+'</h1><p class="article-summary">'+esc(data.summary||'')+'</p><div class="article-byline">'+esc(data.author_name||'מערכת SPORTO')+' · '+dateLabel(published)+'</div></header>'+(data.image_url?'<figure class="article-hero"><img src="'+esc(data.image_url)+'" alt="'+esc(data.title)+'"><figcaption>'+esc(data.title)+'</figcaption></figure>':'')+'<div class="article-body">'+body+'</div><div class="article-end"><span>SPORTO</span><button type="button" id="shareArticle" class="btn">העתקת קישור לשיתוף</button><a href="./index.html">לכל חדשות הספורט ←</a></div>';
   const shareButton=document.getElementById('shareArticle');
   shareButton?.addEventListener('click',async()=>{
    try{
-    if(navigator.share){await navigator.share({title:data.title,text:data.summary||data.title,url:shareUrl});}
-    else if(navigator.clipboard){await navigator.clipboard.writeText(shareUrl);shareButton.textContent='הקישור הועתק';}
-    else{prompt('העתק את קישור השיתוף:',shareUrl);}
-   }catch(e){if(e?.name!=='AbortError')alert('לא ניתן לשתף כרגע. אפשר להעתיק את הקישור: '+shareUrl);}
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);shareButton.textContent='קישור השיתוף הועתק ✓';}
+    else{prompt('העתק את קישור השיתוף לוואטסאפ:',shareUrl);}
+   }catch(e){prompt('העתק את קישור השיתוף לוואטסאפ:',shareUrl);}
   });
 
  }
