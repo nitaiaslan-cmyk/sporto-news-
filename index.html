@@ -76,10 +76,11 @@ async function loadArticles(){
  renderCategory('newsMore',data.filter(a=>has(a,['ענפים','טניס','שחייה','אתלטיקה','פורמולה'])));
 }
 async function loadLive(){
- const {data,error}=await supabase.from('reporter_chat').select('id,author_name,message,headline,image_url,created_at,is_live').order('created_at',{ascending:false}).limit(3);
+ let {data,error}=await supabase.from('reporter_chat').select('id,author_name,message,headline,image_url,created_at,is_live').order('created_at',{ascending:false}).limit(3);
+ if(error&&/is_live|schema cache|column/i.test(error.message)){({data,error}=await supabase.from('reporter_chat').select('id,author_name,message,headline,image_url,created_at').order('created_at',{ascending:false}).limit(3))}
  if(error){$('livePreview').innerHTML='<p class="muted">הדיווחים החיים אינם זמינים כרגע.</p>';return}
  if(!data?.length){$('livePreview').innerHTML='<p class="muted">אין כרגע דיווחים. עדכוני הכתבים יופיעו כאן עם פרסומם.</p>';return}
- $('livePreview').innerHTML=data.map(x=>'<article class="preview-update"><div class="preview-time">'+(x.is_live?'<span class="live-tag">LIVE</span>':'')+'<time>'+new Date(x.created_at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</time></div><div><div class="preview-byline">'+esc(x.author_name||'כתב SPORTO')+'</div>'+(x.headline?'<h3>'+esc(x.headline)+'</h3>':'')+'<p>'+esc(x.message)+'</p>'+(x.image_url?'<img class="preview-image" src="'+esc(x.image_url)+'" alt="תמונה מצורפת לדיווח" loading="lazy">':'')+'</div></article>').join('');
+ $('livePreview').innerHTML=data.map(x=>'<article class="reporter-message"><div class="reporter-message-head"><strong>'+esc(x.author_name||'כתב SPORTO')+'</strong><time>'+new Date(x.created_at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</time>'+(x.is_live?'<span class="live-tag">LIVE</span>':'')+'</div>'+(x.headline?'<h3>'+esc(x.headline)+'</h3>':'')+'<p>'+esc(x.message)+'</p>'+(x.image_url?'<img src="'+esc(x.image_url)+'" alt="תמונה מצורפת לדיווח" loading="lazy">':'')+'</article>').join('');
 }
 await Promise.all([loadArticles(),loadLive()]);
 supabase.channel('sporto-home-live').on('postgres_changes',{event:'*',schema:'public',table:'reporter_chat'},loadLive).subscribe();
